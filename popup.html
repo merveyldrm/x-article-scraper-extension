@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>X → Markdown</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon32.png" alt="" width="20" height="20">
+      <h1>X → Markdown</h1>
+    </header>
+
+    <form id="form">
+      <label for="url" class="sr-only">Link to an X article or post</label>
+      <input id="url" type="text" placeholder="https://x.com/user/article/…" autocomplete="off" spellcheck="false">
+      <button id="convert" type="submit">Convert</button>
+    </form>
+
+    <fieldset class="options">
+      <label><input type="checkbox" id="opt-images"> Include images</label>
+      <label><input type="checkbox" id="opt-frontMatter"> YAML front matter</label>
+      <label><input type="checkbox" id="opt-autoDownload"> Save .md file automatically</label>
+      <label class="folder">Folder in Downloads
+        <input type="text" id="opt-folder" spellcheck="false">
+      </label>
+    </fieldset>
+
+    <p id="status" class="status" role="status" hidden></p>
+    <button id="copy-debug" type="button" class="secondary small" hidden>Copy details for troubleshooting</button>
+
+    <section id="result" hidden>
+      <div class="meta">
+        <h2 id="r-title"></h2>
+        <p id="r-sub"></p>
+      </div>
+      <textarea id="preview" readonly spellcheck="false" aria-label="Markdown preview"></textarea>
+      <div class="actions">
+        <button id="download" type="button">Download .md</button>
+        <button id="copy" type="button" class="secondary">Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="format.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

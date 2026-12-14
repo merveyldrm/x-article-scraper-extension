@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #0f1419;
+  --muted: #536471;
+  --line: #e6e9eb;
+  --field: #f7f9f9;
+  --accent: #1d9bf0;
+  --accent-hover: #1a8cd8;
+  --ok: #00ba7c;
+  --err: #f4212e;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15202b;
+    --fg: #e7e9ea;
+    --muted: #8b98a5;
+    --line: #2f3b47;
+    --field: #1e2732;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 400px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Opened in a full tab from the context menu. */
+body.page { width: auto; }
+body.page main { max-width: 720px; margin: 40px auto; }
+body.page textarea { height: 480px; }
+
+main { padding: 14px 16px 16px; display: grid; gap: 12px; }
+
+header { display: flex; align-items: center; gap: 8px; }
+h1 { font-size: 15px; margin: 0; }
+
+form { display: flex; gap: 8px; }
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+}
+input[type="text"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+
+button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: var(--accent-hover); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.secondary { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+button.secondary:hover { background: var(--field); }
+button.small { padding: 5px 12px; font-weight: 500; justify-self: start; }
+button[hidden] { display: none; }
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+}
+.options label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.options .folder { grid-column: 1 / -1; gap: 8px; }
+.options .folder input { padding: 4px 8px; }
+
+.status { margin: 0; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.status.error { color: var(--err); }
+.status.ok { color: var(--ok); }
+.status.busy::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#result { display: grid; gap: 8px; }
+#result[hidden] { display: none; }
+.meta h2 { font-size: 14px; margin: 0; overflow-wrap: anywhere; }
+.meta p { margin: 2px 0 0; color: var(--muted); }
+
+textarea {
+  width: 100%;
+  height: 220px;
+  resize: vertical;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: inherit;
+  font: 12px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+.actions { display: flex; gap: 8px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "X Article → Markdown for AI",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Turn X (Twitter) articles, posts and threads into clean Markdown you can paste into any AI.",
+  "permissions": ["scripting", "storage", "contextMenus", "downloads"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*", "https://mobile.twitter.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "X → Markdown",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
